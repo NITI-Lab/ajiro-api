@@ -6,6 +6,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Changed
 
+- Dependency updates: anyhow 1.0.105, clap 4.6.10, ignore 0.4.35, walkdir 2.5.1, jsonschema 0.63.2.
 - The skill and the plugin directory bundle README no longer tell the reader to add the MCP server through the marketplace plugin. The plugin directory refuses a plugin whose text adds a server it does not declare. The marketplace plugin still registers the MCP server as before.
 
 ## [0.2.5] - 2026-11-24
