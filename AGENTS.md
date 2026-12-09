@@ -13,7 +13,7 @@ Guidance for AI agents and humans working on this repository (`ajiro-api`, a Rus
 - `runner`: the `test` command (HTTP execution, templates, assertions, snapshots, reporters).
 - Integrations: `mcp`, `mock`, `openapi`, `importers` (Postman, Bruno), `htmldoc`.
 - `schema/*.schema.json` are the published JSON Schemas; they are `include_str!`ed by `src/schema.rs` and must stay in sync with `src/model.rs`.
-- Other: `skills/ajiro-api/` (Claude Code skill), `plugins/ajiro-api/` (skill-only copy submitted to the Claude plugin directory; `skills/` and the icon are copies of the root ones, CI checks they match), `.claude-plugin/`, `.mcp.json`, `docs/agents/AGENTS.snippet.md` (Codex), `npm/` (npm distribution), `packaging/homebrew/`, `examples/`.
+- Other: `skills/ajiro-api/` (Claude Code skill), `plugins/ajiro-api/` (skill-only copy submitted to the Claude plugin directory; `skills/` and the icon are copies of the root ones, CI checks they match; the directory tracks the `plugin-directory` branch, which holds only this folder and is synced from `main` by `.github/workflows/plugin-directory.yml`, because its check refuses commits that carry other file types such as `Cargo.toml`), `.claude-plugin/`, `.mcp.json`, `docs/agents/AGENTS.snippet.md` (Codex), `npm/` (npm distribution), `packaging/homebrew/`, `examples/`.
 
 ## Commands
 
