@@ -1,0 +1,57 @@
+name: Sync plugin directory branch
+
+# The Claude plugin directory tracks the `plugin-directory` branch, which holds
+# only plugins/ajiro-api/. Its automatic check refuses any commit that brings in
+# files other than Markdown, text, JSON, YAML or images (for example Cargo.toml),
+# even outside the plugin path, so the bundle lives on a branch of its own.
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/ajiro-api/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-directory
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: src
+      - uses: actions/checkout@v7
+        with:
+          ref: plugin-directory
+          path: dest
+      - name: Copy the bundle
+        run: |
+          set -eu
+          # Only plugins/ajiro-api/ may exist on the branch.
+          find dest -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p dest/plugins
+          cp -R src/plugins/ajiro-api dest/plugins/
+          bad=$(cd dest && git ls-files --others --cached --exclude-standard \
+            | grep -Eiv '\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Files the plugin directory refuses: $bad"
+            exit 1
+          fi
+      - name: Commit and push
+        working-directory: dest
+        run: |
+          set -eu
+          git add -A
+          if git diff --cached --quiet; then
+            echo "plugin-directory is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Plugin directory bundle from main ${GITHUB_SHA::7}"
+          git push origin HEAD:plugin-directory
