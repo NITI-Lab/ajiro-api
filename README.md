@@ -116,7 +116,7 @@ mock:              # used by `ajiro-api mock`
     conflict: { status: 409 }
 ```
 
-See [docs/yaml-reference.md](docs/yaml-reference.md) (Japanese) and `skills/ajiro-api/reference.md` (English) for the full syntax. The JSON Schema is available via `ajiro-api schema endpoint` and works for editor completion:
+See [docs/yaml-reference.md](docs/yaml-reference.md) (Japanese) and `skills/ajiro-api/reference.txt` (English) for the full syntax. The JSON Schema is available via `ajiro-api schema endpoint` and works for editor completion:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/niti-lab/ajiro-api/main/schema/endpoint.schema.json
