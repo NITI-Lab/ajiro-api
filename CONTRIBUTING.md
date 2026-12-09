@@ -46,7 +46,7 @@ CI runs the same checks on Linux, macOS and Windows.
 
 - **`--json` output is a contract.** `src/report.rs` is read by agents, the MCP server and CI. Add fields; do not rename or remove them without bumping `REPORT_VERSION` and noting it in `CHANGELOG.md`.
 - **`scan` must not rewrite human-written parts.** It only rewrites the top-level `source:` block. Never `tests`, `mock`, comments or key order. It reports stale files and never deletes them.
-- **Keep the docs in sync.** A change to `src/model.rs` means updating `schema/*.schema.json`, `docs/yaml-reference.md`, `skills/ajiro-api/reference.md` and `docs/agents/AGENTS.snippet.md`. A change to `src/cli.rs` means updating `docs/cli-reference.md` and the READMEs.
+- **Keep the docs in sync.** A change to `src/model.rs` means updating `schema/*.schema.json`, `docs/yaml-reference.md`, `skills/ajiro-api/reference.txt` and `docs/agents/AGENTS.snippet.md`. A change to `src/cli.rs` means updating `docs/cli-reference.md` and the READMEs.
 - **Adding a framework** needs a fixture project, a scan snapshot test and an entry in the supported-frameworks tables.
 - **No secrets in output.** Tokens and passwords are masked as `***`.
 - **Telemetry stays opt-in** and limited to command counts.
