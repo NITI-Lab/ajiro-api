@@ -30,7 +30,7 @@ After implementing or changing endpoints:
 1. **Scan**: `ajiro-api scan --json`
    - Creates/updates YAML for new or changed routes. It only rewrites the `source:` block; it never touches `tests:`, `mock:` or comments.
    - `stale` in the report lists YAML files whose route no longer exists in code. They are never deleted automatically: if the route was removed on purpose, delete the file (and its `api/__snapshots__/<id>/`) yourself.
-2. **Write tests** for every `created`/`updated` endpoint: add or extend `tests:` in its YAML (see [reference.md](reference.md)). Cover at least the success path, validation errors (400/422), auth failure (401/403) and not-found (404) where the code has them.
+2. **Write tests** for every `created`/`updated` endpoint: add or extend `tests:` in its YAML (see [reference.txt](reference.txt)). Cover at least the success path, validation errors (400/422), auth failure (401/403) and not-found (404) where the code has them.
 3. **Start the server** if it is not already running (in the background, e.g. the project's `dev` / `start` script) and wait until the port answers. The base URL comes from the environment in `ajiro-api.yaml` (`local` by default).
 4. **Test**: `ajiro-api test --json` (add a filter to focus, e.g. `ajiro-api test todos --json`).
    - Exit code `0` all passed, `1` some tests failed, `2` the tool itself could not run (bad config, server down, unreadable YAML).
@@ -49,7 +49,7 @@ After implementing or changing endpoints:
 - **Never put secrets in YAML.** Use `{{ env.NAME }}` (read from `.env`, falling back to process env vars) or environment `variables` in `ajiro-api.yaml`. Do not commit `.env`. Secrets are masked as `***` in output.
 - **Use `ignore` for volatile fields** (`$.id`, `$.createdAt`, tokens) when using `equals` or `snapshot`.
 - **Prefer `match` + `schema` over `equals`.** Assert the fields that matter instead of the whole body.
-- **Use `depends_on` + `capture` for auth chains.** Capture the token once in `auth.login...` and use `{{ token }}` in dependents. Read "How `depends_on` executes" in reference.md before writing DELETE tests: captures are shared, so order matters.
+- **Use `depends_on` + `capture` for auth chains.** Capture the token once in `auth.login...` and use `{{ token }}` in dependents. Read "How `depends_on` executes" in reference.txt before writing DELETE tests: captures are shared, so order matters.
 - **`scan` writes `tests: []`.** Replace that line with your list; do not add a second `tests:` key (it fails validation).
 - **Do not weaken assertions just to get green.** Do not delete failing tests, loosen status checks, or add `skip: true` to hide a real bug. If a test is wrong, fix it to express the intended behaviour.
 - **Update snapshots only when the change is intended**: `ajiro-api test -u` overwrites stored snapshots. Review the diff of `api/__snapshots__/` before committing.
@@ -70,4 +70,4 @@ After implementing or changing endpoints:
 | `ajiro-api import postman <file>` / `import bruno <dir>` | Migrate existing collections |
 | `ajiro-api docs -o api-docs.html` | Single-file HTML API reference |
 
-Full YAML syntax and examples: [reference.md](reference.md).
+Full YAML syntax and examples: [reference.txt](reference.txt).

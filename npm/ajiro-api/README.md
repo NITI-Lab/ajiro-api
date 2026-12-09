@@ -110,7 +110,7 @@ This npm package is a small launcher. The native binary comes from a platform pa
 ## Links
 
 - Documentation and source: https://github.com/niti-lab/ajiro-api
-- YAML reference: [docs/yaml-reference.md](https://github.com/niti-lab/ajiro-api/blob/main/docs/yaml-reference.md) (Japanese), [skills/ajiro-api/reference.md](https://github.com/niti-lab/ajiro-api/blob/main/skills/ajiro-api/reference.md) (English)
+- YAML reference: [docs/yaml-reference.md](https://github.com/niti-lab/ajiro-api/blob/main/docs/yaml-reference.md) (Japanese), [skills/ajiro-api/reference.txt](https://github.com/niti-lab/ajiro-api/blob/main/skills/ajiro-api/reference.txt) (English)
 - Issues: https://github.com/niti-lab/ajiro-api/issues
 - Made by [NITI](https://nititech.jp/)
 
