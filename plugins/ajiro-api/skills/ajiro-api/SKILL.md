@@ -18,10 +18,12 @@ Skip it for changes that cannot affect HTTP behaviour (docs, unrelated UI code).
 ## 0. Install check
 
 ```bash
-ajiro-api --version || npx -y ajiro-api --version
+ajiro-api --version
 ```
 
-If `ajiro-api` is not on PATH, use `npx -y ajiro-api <command>` everywhere below. If the project has no `ajiro-api.yaml`, run `ajiro-api init` once (it detects the framework and creates `ajiro-api.yaml` and `api/`).
+This skill uses an `ajiro-api` binary that is already installed; it never downloads or installs anything itself. If the command is not found, stop and ask the user to install the CLI themselves (see the install section of https://github.com/niti-lab/ajiro-api), then continue once `ajiro-api --version` works. Do not run `npx`, `npm install`, `brew install` or a download script on your own.
+
+If the project has no `ajiro-api.yaml`, run `ajiro-api init` once (it detects the framework and creates `ajiro-api.yaml` and `api/`).
 
 ## 1. The loop
 
