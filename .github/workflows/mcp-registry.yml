@@ -1,0 +1,45 @@
+name: Publish to the MCP Registry
+
+# Lists the version in server.json on registry.modelcontextprotocol.io. The
+# registry accepts the io.github.NITI-Lab namespace only from GitHub Actions
+# (OIDC), so there is no token to store. The release workflow calls this after
+# npm; run it by hand to list a version that is already on npm.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Bump both together; the digest is on the release page of the registry.
+      PUBLISHER_VERSION: v1.8.45
+      PUBLISHER_SHA256: bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the version
+        run: python3 .github/scripts/check-version.py
+      - name: Wait until npm serves the package
+        run: |
+          v=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          for i in $(seq 60); do
+            curl -fsS -o /dev/null "https://registry.npmjs.org/ajiro-api/$v" && exit 0
+            sleep 20
+          done
+          echo "::error::ajiro-api $v is not on npm"; exit 1
+      - name: Install mcp-publisher
+        run: |
+          set -euo pipefail
+          f=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/$f"
+          echo "$PUBLISHER_SHA256  $RUNNER_TEMP/$f" | sha256sum -c
+          tar xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Publish
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish
