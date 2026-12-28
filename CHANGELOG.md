@@ -4,12 +4,28 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-28
+
+### Changed
+
+- The plugin icon is now the Ajiro mark, shared with the Ajiro app.
+- Dependency updates: anyhow 1.0.105, clap 4.6.10, ignore 0.4.35, walkdir 3.1.1, jsonschema 0.66.1, serde 1.0.230, serde_json 1.0.157, ureq 3.6.0, tree-sitter 0.27.3, indexmap 2.15.0. walkdir 3 walks directories relative to open handles, so a directory renamed or swapped for a symlink mid-walk (`scan`, `init`, imports) no longer misdirects it. ureq 3.6 makes rustls use aws-lc-rs, which adds post-quantum key exchange to HTTPS requests.
+- The skill's YAML reference is now `skills/ajiro-api/reference.txt` (was `reference.md`). The plugin directory reads a Markdown file in a plugin as something Claude Code may load as a command, and the JSONPath examples in it (`@`, `$`) made the check refuse the bundle.
+- The skill no longer installs the CLI through `npx`.
+
+### Fixed
+
+- `ajiro-api --version` reports the released version again. The 0.2.6 binaries on npm, Homebrew and GitHub Releases call themselves 0.2.5, so the update notice kept appearing after an update, and 0.2.6 never reached crates.io. The release workflow now stops before building when the tag and the version in the files differ.
+
+## [0.2.6] - 2026-12-05
+
+The binaries of this release report 0.2.5 (see 0.2.7). Not published to crates.io.
+
 ### Changed
 
 - Dependency updates: anyhow 1.0.105, clap 4.6.10, ignore 0.4.35, walkdir 2.5.1, jsonschema 0.63.2.
 - The skill and the plugin directory bundle README no longer tell the reader to add the MCP server through the marketplace plugin. The plugin directory refuses a plugin whose text adds a server it does not declare. The marketplace plugin still registers the MCP server as before.
 - The plugin directory bundle manifest drops `displayName`, `documentationUrl` and `supportUrl`, which are not plugin manifest fields and which the directory review flags. `privacyPolicyUrl` stays as a listing field.
-- The skill's YAML reference is now `skills/ajiro-api/reference.txt` (was `reference.md`). The plugin directory reads a Markdown file in a plugin as something Claude Code may load as a command, and the JSONPath examples in it (`@`, `$`) made the check refuse the bundle.
 
 ## [0.2.5] - 2026-11-24
 
