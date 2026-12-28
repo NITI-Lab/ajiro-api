@@ -4,6 +4,11 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- The skill asks before it deletes the YAML of a removed route or tests a server on another machine, and commits only when asked.
+- The plugin directory bundle README lists what the plugin runs, changes and sends.
+
 ## [0.2.7] - 2026-12-28
 
 ### Changed
