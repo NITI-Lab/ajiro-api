@@ -21,7 +21,7 @@ Skip it for changes that cannot affect HTTP behaviour (docs, unrelated UI code).
 ajiro-api --version
 ```
 
-This skill uses an `ajiro-api` binary that is already installed; it never downloads or installs anything itself. If the command is not found, stop and ask the user to install the CLI themselves (see the install section of https://github.com/niti-lab/ajiro-api), then continue once `ajiro-api --version` works. Do not run `npx`, `npm install`, `brew install` or a download script on your own.
+This skill works only with an `ajiro-api` CLI that is already on the machine. If the command is not found, stop: tell the user that the CLI is missing and that the plugin README covers setup. Do not install or download anything.
 
 If the project has no `ajiro-api.yaml`, run `ajiro-api init` once (it detects the framework and creates `ajiro-api.yaml` and `api/`).
 
@@ -31,9 +31,9 @@ After implementing or changing endpoints:
 
 1. **Scan**: `ajiro-api scan --json`
    - Creates/updates YAML for new or changed routes. It only rewrites the `source:` block; it never touches `tests:`, `mock:` or comments.
-   - `stale` in the report lists YAML files whose route no longer exists in code. They are never deleted automatically: if the route was removed on purpose, delete the file (and its `api/__snapshots__/<id>/`) yourself.
+   - `stale` in the report lists YAML files whose route no longer exists in code. They are never deleted automatically: list them for the user, and delete a file (and its `api/__snapshots__/<id>/`) only after they confirm the route was removed on purpose.
 2. **Write tests** for every `created`/`updated` endpoint: add or extend `tests:` in its YAML (see [reference.txt](reference.txt)). Cover at least the success path, validation errors (400/422), auth failure (401/403) and not-found (404) where the code has them.
-3. **Start the server** if it is not already running (in the background, e.g. the project's `dev` / `start` script) and wait until the port answers. The base URL comes from the environment in `ajiro-api.yaml` (`local` by default).
+3. **Start the server** if it is not already running (in the background, e.g. the project's `dev` / `start` script) and wait until the port answers. The base URL comes from the environment in `ajiro-api.yaml` (`local` by default). Tests send real requests, including writes: if the base URL is not on this machine, ask the user before running them.
 4. **Test**: `ajiro-api test --json` (add a filter to focus, e.g. `ajiro-api test todos --json`).
    - Exit code `0` all passed, `1` some tests failed, `2` the tool itself could not run (bad config, server down, unreadable YAML).
 5. **Read failures**: for each result with `status` `failed` or `error`, read `failures[]` (`check`, `path`, `expected`, `actual`, `message`), the logged `request`/`response`, and `source.file` + `source.line` to open the handler.
@@ -43,7 +43,7 @@ After implementing or changing endpoints:
    - Unsure which is intended -> ask the user; do not guess.
 7. **Re-run** `ajiro-api test --json` until everything is green. After code changes, run `ajiro-api scan --json` again so `source:` line numbers stay current.
 8. **Validate**: `ajiro-api validate` (syntax, schema, duplicate ids, unknown `depends_on`).
-9. **Commit the YAML together with the code** (`api/**` including `api/__snapshots__/**`). In CI, `ajiro-api scan --check` fails when the YAML is out of date.
+9. **Keep the YAML with the code**: when the user asks for a commit, include `api/**` (with `api/__snapshots__/**`). In CI, `ajiro-api scan --check` fails when the YAML is out of date.
 
 ## 2. Rules
 
