@@ -8,6 +8,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 - The skill asks before it deletes the YAML of a removed route or tests a server on another machine, and commits only when asked.
 - The plugin directory bundle README lists what the plugin runs, changes and sends.
+- Dependency updates: jsonschema 0.67.0, thiserror 2.0.24, uuid 1.30.0.
 
 ## [0.2.7] - 2026-12-28
 
