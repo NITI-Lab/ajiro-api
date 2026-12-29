@@ -4,6 +4,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-30
+
 ### Changed
 
 - The skill asks before it deletes the YAML of a removed route or tests a server on another machine, and commits only when asked.
